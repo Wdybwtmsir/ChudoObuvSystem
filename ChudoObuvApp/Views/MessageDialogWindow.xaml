@@ -1,0 +1,92 @@
+<Window x:Class="ChudoObuvApp.Views.MessageDialogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Чудо Обувь – Сообщение"
+        Width="480"
+        SizeToContent="Height"
+        MinHeight="200"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource MainBackgroundBrush}"
+        FontFamily="{StaticResource AppFontFamily}"
+        Icon="pack://application:,,,/ChudoObuvApp;component/Assets/ChuDoObuv.ico">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Background="{StaticResource MintSurfaceBrush}"
+                BorderBrush="{StaticResource BorderMintBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border x:Name="IconBadgeBorder"
+                        Grid.Column="0"
+                        Width="44"
+                        Height="44"
+                        CornerRadius="22"
+                        Margin="0,0,14,0"
+                        VerticalAlignment="Top">
+                    <TextBlock x:Name="IconSymbolText"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="#FFFFFF"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center" />
+                </Border>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock x:Name="HeaderTitleText"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               TextWrapping="Wrap" />
+                    <TextBlock x:Name="MessageBodyText"
+                               Margin="0,6,0,0"
+                               FontSize="15"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border x:Name="DetailsPanel"
+                Grid.Row="1"
+                Margin="0,12,0,0"
+                Padding="12,10"
+                Background="#F7FBFA"
+                BorderBrush="{StaticResource BorderMintBrush}"
+                BorderThickness="1"
+                CornerRadius="6"
+                Visibility="Collapsed">
+            <TextBlock x:Name="DetailsBodyText"
+                       FontSize="13.5"
+                       Foreground="{StaticResource MutedTextBrush}"
+                       TextWrapping="Wrap" />
+        </Border>
+
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,18,0,0">
+            <Button x:Name="CancelButton"
+                    Content="Нет"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    MinWidth="95"
+                    Margin="0,0,10,0"
+                    Visibility="Collapsed"
+                    Click="CancelButton_Click" />
+            <Button x:Name="ConfirmButton"
+                    Content="ОК"
+                    MinWidth="95"
+                    Click="ConfirmButton_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

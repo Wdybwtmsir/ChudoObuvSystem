@@ -1,0 +1,163 @@
+<Application x:Class="ChudoObuvApp.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:ChudoObuvApp.Converters">
+    <Application.Resources>
+        <ResourceDictionary>
+            <Color x:Key="MainBackgroundColor">#FFFFFF</Color>
+            <Color x:Key="MintSurfaceColor">#D2F6E7</Color>
+            <Color x:Key="AccentButtonColor">#70B2AF</Color>
+            <Color x:Key="AccentButtonHoverColor">#5D9C99</Color>
+            <Color x:Key="CriticalStockColor">#FF8080</Color>
+            <Color x:Key="DarkTextColor">#1B2D2C</Color>
+            <Color x:Key="MutedTextColor">#4A6664</Color>
+            <Color x:Key="BorderMintColor">#9CCAC6</Color>
+            <Color x:Key="DangerButtonColor">#D96464</Color>
+            <Color x:Key="DangerButtonHoverColor">#C45252</Color>
+
+            <SolidColorBrush x:Key="MainBackgroundBrush" Color="{StaticResource MainBackgroundColor}" />
+            <SolidColorBrush x:Key="MintSurfaceBrush" Color="{StaticResource MintSurfaceColor}" />
+            <SolidColorBrush x:Key="AccentButtonBrush" Color="{StaticResource AccentButtonColor}" />
+            <SolidColorBrush x:Key="AccentButtonHoverBrush" Color="{StaticResource AccentButtonHoverColor}" />
+            <SolidColorBrush x:Key="CriticalStockBrush" Color="{StaticResource CriticalStockColor}" />
+            <SolidColorBrush x:Key="DarkTextBrush" Color="{StaticResource DarkTextColor}" />
+            <SolidColorBrush x:Key="MutedTextBrush" Color="{StaticResource MutedTextColor}" />
+            <SolidColorBrush x:Key="BorderMintBrush" Color="{StaticResource BorderMintColor}" />
+            <SolidColorBrush x:Key="DangerButtonBrush" Color="{StaticResource DangerButtonColor}" />
+            <SolidColorBrush x:Key="DangerButtonHoverBrush" Color="{StaticResource DangerButtonHoverColor}" />
+
+            <FontFamily x:Key="AppFontFamily">Calibri</FontFamily>
+
+            <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+            <converters:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
+            <converters:LowStockToBackgroundConverter x:Key="LowStockToBackgroundConverter" />
+            <converters:FilePathToImageConverter x:Key="FilePathToImageConverter" />
+            <converters:ZeroToCollapsedConverter x:Key="ZeroToCollapsedConverter" />
+
+            <Style TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource AppFontFamily}" />
+                <Setter Property="Foreground" Value="{StaticResource DarkTextBrush}" />
+                <Setter Property="FontSize" Value="14" />
+            </Style>
+
+            <Style TargetType="TextBox">
+                <Setter Property="FontFamily" Value="{StaticResource AppFontFamily}" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Foreground" Value="{StaticResource DarkTextBrush}" />
+                <Setter Property="Background" Value="{StaticResource MainBackgroundBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource AccentButtonBrush}" />
+                <Setter Property="BorderThickness" Value="1.5" />
+                <Setter Property="Padding" Value="8,5" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+            </Style>
+
+            <Style TargetType="ComboBox">
+                <Setter Property="FontFamily" Value="{StaticResource AppFontFamily}" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Foreground" Value="{StaticResource DarkTextBrush}" />
+                <Setter Property="Background" Value="{StaticResource MainBackgroundBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource AccentButtonBrush}" />
+                <Setter Property="BorderThickness" Value="1.5" />
+                <Setter Property="Padding" Value="8,5" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+            </Style>
+
+            <Style TargetType="DatePicker">
+                <Setter Property="FontFamily" Value="{StaticResource AppFontFamily}" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Foreground" Value="{StaticResource DarkTextBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource AccentButtonBrush}" />
+            </Style>
+
+            <Style TargetType="Button">
+                <Setter Property="FontFamily" Value="{StaticResource AppFontFamily}" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="Foreground" Value="#FFFFFF" />
+                <Setter Property="Background" Value="{StaticResource AccentButtonBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource AccentButtonBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="14,7" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="ButtonBorder"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="6"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="ButtonBorder" Property="Background" Value="{StaticResource AccentButtonHoverBrush}" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.55" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="SecondaryButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                <Setter Property="Background" Value="{StaticResource MainBackgroundBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource DarkTextBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource AccentButtonBrush}" />
+                <Setter Property="BorderThickness" Value="1.5" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="SecondaryBorder"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="6"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="SecondaryBorder" Property="Background" Value="{StaticResource MintSurfaceBrush}" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="SecondaryBorder" Property="Opacity" Value="0.55" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="DangerButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                <Setter Property="Background" Value="{StaticResource DangerButtonBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource DangerButtonBrush}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="DangerBorder"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="6"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="DangerBorder" Property="Background" Value="{StaticResource DangerButtonHoverBrush}" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="DangerBorder" Property="Opacity" Value="0.55" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

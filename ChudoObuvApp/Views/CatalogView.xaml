@@ -1,0 +1,228 @@
+<UserControl x:Class="ChudoObuvApp.Views.CatalogView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource MainBackgroundBrush}"
+             FontFamily="{StaticResource AppFontFamily}">
+    <Grid Margin="20,14,20,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Background="#FFF6D6"
+                BorderBrush="#E2C16B"
+                BorderThickness="1.5"
+                CornerRadius="8"
+                Padding="14,10"
+                Margin="0,0,0,12"
+                Visibility="{Binding IsOrderPickerMode, Converter={StaticResource BoolToVisibilityConverter}}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0"
+                           Text="{Binding PickerBannerText}"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"
+                           TextWrapping="Wrap" />
+
+                <Button Grid.Column="1"
+                        Content="← Назад к заказам"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Command="{Binding CancelPickerCommand}"
+                        Margin="12,0,0,0" />
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Каталог моделей обуви"
+                           FontSize="20"
+                           FontWeight="Bold" />
+                <TextBlock Text="Нажмите на любую карточку товара, чтобы открыть подробную информацию и выбрать размер."
+                           FontSize="13.5"
+                           Foreground="{StaticResource MutedTextBrush}"
+                           Margin="0,2,0,0" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Background="{StaticResource CriticalStockBrush}"
+                        Width="16"
+                        Height="16"
+                        CornerRadius="3"
+                        Margin="0,0,6,0" />
+                <TextBlock Text="Остаток ≤ 3 пар"
+                           FontSize="13"
+                           Foreground="{StaticResource MutedTextBrush}"
+                           Margin="0,0,16,0"
+                           VerticalAlignment="Center" />
+                <TextBlock FontSize="13.5"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center">
+                    <Run Text="Показано: " />
+                    <Run Text="{Binding VisibleModelsCount, Mode=OneWay}" />
+                    <Run Text=" из " />
+                    <Run Text="{Binding TotalModelsCount, Mode=OneWay}" />
+                </TextBlock>
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="2"
+                Background="{StaticResource MintSurfaceBrush}"
+                BorderBrush="{StaticResource BorderMintBrush}"
+                BorderThickness="1.5"
+                CornerRadius="8"
+                Padding="14,10"
+                Margin="0,0,0,12"
+                Visibility="{Binding ShowFilterBar, Converter={StaticResource BoolToVisibilityConverter}}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Поиск по наименованию и описанию"
+                               FontSize="12.5"
+                               FontWeight="Bold"
+                               Margin="0,0,0,4" />
+                    <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                             Height="36"
+                             ToolTip="Поиск выполняется в реальном времени по названию и описанию модели" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Фильтр по категории"
+                               FontSize="12.5"
+                               FontWeight="Bold"
+                               Margin="0,0,0,4" />
+                    <ComboBox ItemsSource="{Binding Categories}"
+                              SelectedItem="{Binding SelectedCategory}"
+                              DisplayMemberPath="CategoryName"
+                              Height="36" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="4">
+                    <TextBlock Text="Сортировка по цене"
+                               FontSize="12.5"
+                               FontWeight="Bold"
+                               Margin="0,0,0,4" />
+                    <ComboBox ItemsSource="{Binding SortOptions}"
+                              SelectedItem="{Binding SelectedSortOption}"
+                              DisplayMemberPath="DisplayName"
+                              Height="36" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="ProductsItemsControl"
+                          ItemsSource="{Binding FilteredProducts}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,0,6,10"
+                                Padding="14"
+                                CornerRadius="8"
+                                BorderBrush="{StaticResource BorderMintBrush}"
+                                BorderThickness="1.5"
+                                Cursor="Hand"
+                                Background="{Binding IsCriticalStock, Converter={StaticResource LowStockToBackgroundConverter}}">
+                            <Border.InputBindings>
+                                <MouseBinding MouseAction="LeftClick"
+                                              Command="{Binding DataContext.SelectProductCommand, ElementName=ProductsItemsControl}"
+                                              CommandParameter="{Binding}" />
+                            </Border.InputBindings>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="125" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="170" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0"
+                                        Background="#FFFFFF"
+                                        BorderBrush="{StaticResource BorderMintBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="6"
+                                        Padding="4"
+                                        Height="95"
+                                        VerticalAlignment="Center">
+                                    <Image Source="{Binding ImageFullPath, Converter={StaticResource FilePathToImageConverter}}"
+                                           Stretch="Uniform" />
+                                </Border>
+
+                                <StackPanel Grid.Column="1"
+                                            Margin="16,0,16,0"
+                                            VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding TitleHeader}"
+                                               FontSize="16.5"
+                                               FontWeight="Bold"
+                                               TextWrapping="Wrap" />
+
+                                    <TextBlock Text="{Binding CategoryDisplay}"
+                                               FontSize="14"
+                                               Margin="0,4,0,0" />
+
+                                    <TextBlock Text="{Binding StockDisplay}"
+                                               FontSize="14"
+                                               FontWeight="Bold"
+                                               Margin="0,2,0,0" />
+
+                                    <TextBlock Text="{Binding CompositionDisplay}"
+                                               FontSize="13.5"
+                                               TextWrapping="Wrap"
+                                               Margin="0,3,0,0" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Right">
+                                    <TextBlock Text="Цена:"
+                                               FontSize="13"
+                                               HorizontalAlignment="Right" />
+
+                                    <TextBlock Text="{Binding DiscountedPriceFormatted}"
+                                               FontSize="19"
+                                               FontWeight="Bold"
+                                               HorizontalAlignment="Right" />
+
+                                    <TextBlock Text="{Binding BasePriceFormatted}"
+                                               FontSize="13"
+                                               TextDecorations="Strikethrough"
+                                               HorizontalAlignment="Right"
+                                               Visibility="{Binding HasDiscount, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+                                    <Border Background="{StaticResource AccentButtonBrush}"
+                                            CornerRadius="4"
+                                            Padding="7,2"
+                                            Margin="0,4,0,0"
+                                            HorizontalAlignment="Right"
+                                            Visibility="{Binding HasDiscount, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <TextBlock Text="{Binding DiscountBadgeText}"
+                                                   FontSize="12"
+                                                   FontWeight="Bold"
+                                                   Foreground="#FFFFFF" />
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

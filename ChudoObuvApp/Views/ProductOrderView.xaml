@@ -1,0 +1,307 @@
+<UserControl x:Class="ChudoObuvApp.Views.ProductOrderView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource MainBackgroundBrush}"
+             FontFamily="{StaticResource AppFontFamily}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="20,14,20,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="0,0,0,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0"
+                        Content="← Назад"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Command="{Binding GoBackCommand}" />
+
+                <TextBlock Grid.Column="1"
+                           Text="Карточка модели и оформление заказа"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"
+                           Margin="16,0,0,0" />
+
+                <Button Grid.Column="2"
+                        Content="Отказаться от заказа"
+                        Style="{StaticResource DangerButtonStyle}"
+                        Command="{Binding CancelOrderCommand}"
+                        Visibility="{Binding CanPlaceOrder, Converter={StaticResource BoolToVisibilityConverter}}" />
+            </Grid>
+
+            <Border Grid.Row="1"
+                    Background="{StaticResource MintSurfaceBrush}"
+                    BorderBrush="{StaticResource BorderMintBrush}"
+                    BorderThickness="1.5"
+                    CornerRadius="10"
+                    Padding="18">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="260" />
+                        <ColumnDefinition Width="20" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            Background="#FFFFFF"
+                            BorderBrush="{StaticResource BorderMintBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Padding="10"
+                            Height="230"
+                            VerticalAlignment="Top">
+                        <Image Source="{Binding Product.ImageFullPath, Converter={StaticResource FilePathToImageConverter}}"
+                               Stretch="Uniform" />
+                    </Border>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="{Binding Product.ManufacturerName}"
+                                   FontSize="14"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource MutedTextBrush}" />
+
+                        <TextBlock Text="{Binding Product.ProductName}"
+                                   FontSize="22"
+                                   FontWeight="Bold"
+                                   TextWrapping="Wrap"
+                                   Margin="0,2,0,8" />
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <TextBlock Text="{Binding Product.DiscountedPriceFormatted}"
+                                       FontSize="24"
+                                       FontWeight="Bold"
+                                       VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Product.BasePriceFormatted}"
+                                       FontSize="16"
+                                       TextDecorations="Strikethrough"
+                                       Foreground="{StaticResource MutedTextBrush}"
+                                       Margin="12,0,0,0"
+                                       VerticalAlignment="Center"
+                                       Visibility="{Binding Product.HasDiscount, Converter={StaticResource BoolToVisibilityConverter}}" />
+                            <Border Background="{StaticResource AccentButtonBrush}"
+                                    CornerRadius="4"
+                                    Padding="8,3"
+                                    Margin="12,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Visibility="{Binding Product.HasDiscount, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <TextBlock Text="{Binding Product.DiscountBadgeText}"
+                                           FontSize="12.5"
+                                           FontWeight="Bold"
+                                           Foreground="#FFFFFF" />
+                            </Border>
+                        </StackPanel>
+
+                        <TextBlock Text="{Binding Product.CategoryDisplay}"
+                                   FontSize="15"
+                                   Margin="0,0,0,4" />
+
+                        <TextBlock Text="{Binding Product.StockDisplay}"
+                                   FontSize="15"
+                                   FontWeight="Bold"
+                                   Margin="0,0,0,6" />
+
+                        <TextBlock Text="Состав:"
+                                   FontWeight="Bold"
+                                   Margin="0,4,0,2" />
+                        <TextBlock Text="{Binding Product.Composition}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,0,0,8" />
+
+                        <TextBlock Text="Описание:"
+                                   FontWeight="Bold"
+                                   Margin="0,2,0,2" />
+                        <TextBlock Text="{Binding Product.Description}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,0,0,10" />
+
+                        <TextBlock Text="Размерный ряд модели (все размеры и наличие):"
+                                   FontWeight="Bold"
+                                   Margin="0,2,0,6" />
+                        <ItemsControl ItemsSource="{Binding AllSizes}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#FFFFFF"
+                                            BorderBrush="{StaticResource AccentButtonBrush}"
+                                            BorderThickness="1"
+                                            CornerRadius="5"
+                                            Padding="8,4"
+                                            Margin="0,0,6,6">
+                                        <TextBlock Text="{Binding DisplayText}" FontSize="12.5" />
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="2" Margin="0,16,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="1.25*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0"
+                        Background="#F7FBFA"
+                        BorderBrush="{StaticResource BorderMintBrush}"
+                        BorderThickness="1.5"
+                        CornerRadius="10"
+                        Padding="16">
+                    <StackPanel>
+                        <TextBlock Text="Выбор параметров позиции"
+                                   FontSize="17"
+                                   FontWeight="Bold" />
+
+                        <TextBlock Text="{Binding OrderRecipientInfo}"
+                                   FontSize="13.5"
+                                   Foreground="{StaticResource MutedTextBrush}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,4,0,12" />
+
+                        <TextBlock Text="Доступный размер:"
+                                   FontWeight="Bold"
+                                   Margin="0,0,0,4" />
+                        <ComboBox ItemsSource="{Binding AvailableSizes}"
+                                  SelectedItem="{Binding SelectedSize}"
+                                  DisplayMemberPath="DisplayText"
+                                  Height="38"
+                                  IsEnabled="{Binding HasAvailableSizes}" />
+
+                        <TextBlock Text="Для данной модели нет доступных размеров на складе."
+                                   Foreground="#C45252"
+                                   FontWeight="Bold"
+                                   Margin="0,6,0,0"
+                                   Visibility="{Binding HasAvailableSizes, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+
+                        <TextBlock Text="Количество пар:"
+                                   FontWeight="Bold"
+                                   Margin="0,12,0,4" />
+
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="-"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Width="38"
+                                    Height="36"
+                                    Command="{Binding DecreaseQuantityCommand}"
+                                    IsEnabled="{Binding HasAvailableSizes}" />
+
+                            <TextBox x:Name="QuantityTextBox"
+                                     Text="{Binding QuantityText, UpdateSourceTrigger=PropertyChanged}"
+                                     Width="80"
+                                     Height="36"
+                                     Margin="8,0,8,0"
+                                     TextAlignment="Center"
+                                     IsEnabled="{Binding HasAvailableSizes}"
+                                     PreviewTextInput="QuantityTextBox_PreviewTextInput"
+                                     DataObject.Pasting="QuantityTextBox_Pasting" />
+
+                            <Button Content="+"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Width="38"
+                                    Height="36"
+                                    Command="{Binding IncreaseQuantityCommand}"
+                                    IsEnabled="{Binding HasAvailableSizes}" />
+                        </StackPanel>
+
+                        <TextBlock Text="{Binding AvailableForSelectedSizeText}"
+                                   FontSize="13"
+                                   Foreground="{StaticResource MutedTextBrush}"
+                                   Margin="0,6,0,14" />
+
+                        <Button Content="Добавить позицию в заказ"
+                                Command="{Binding AddToOrderCommand}"
+                                Height="40"
+                                IsEnabled="{Binding HasAvailableSizes}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2"
+                        Background="#F7FBFA"
+                        BorderBrush="{StaticResource BorderMintBrush}"
+                        BorderThickness="1.5"
+                        CornerRadius="10"
+                        Padding="16">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0"
+                                   Text="Состав оформляемого заказа"
+                                   FontSize="17"
+                                   FontWeight="Bold"
+                                   Margin="0,0,0,10" />
+
+                        <DataGrid x:Name="CartDataGrid"
+                                  Grid.Row="1"
+                                  ItemsSource="{Binding CartItems}"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  CanUserAddRows="False"
+                                  HeadersVisibility="Column"
+                                  MinHeight="140"
+                                  MaxHeight="220"
+                                  Background="#FFFFFF"
+                                  BorderBrush="{StaticResource BorderMintBrush}"
+                                  BorderThickness="1">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Модель" Binding="{Binding ModelTitle}" Width="*" />
+                                <DataGridTextColumn Header="Размер" Binding="{Binding SizeDisplay}" Width="70" />
+                                <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}" Width="65" />
+                                <DataGridTextColumn Header="Цена" Binding="{Binding UnitPriceFormatted}" Width="95" />
+                                <DataGridTextColumn Header="Сумма" Binding="{Binding LineTotalFormatted}" Width="105" />
+                                <DataGridTemplateColumn Header="Действие" Width="90">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Content="Удалить"
+                                                    Style="{StaticResource DangerButtonStyle}"
+                                                    Padding="6,3"
+                                                    FontSize="12"
+                                                    Command="{Binding DataContext.RemoveCartItemCommand, ElementName=CartDataGrid}"
+                                                    CommandParameter="{Binding}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <Grid Grid.Row="2" Margin="0,12,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="Итого по заказу: " FontSize="16" FontWeight="Bold" />
+                                <TextBlock Text="{Binding CartTotalFormatted}" FontSize="18" FontWeight="Bold" />
+                            </StackPanel>
+
+                            <Button Grid.Column="1"
+                                    Content="Подтвердить заказ"
+                                    Command="{Binding ConfirmOrderCommand}"
+                                    Height="40"
+                                    Padding="20,8"
+                                    IsEnabled="{Binding HasCartItems}" />
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

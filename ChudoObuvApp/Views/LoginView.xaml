@@ -1,0 +1,66 @@
+<UserControl x:Class="ChudoObuvApp.Views.LoginView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource MainBackgroundBrush}"
+             FontFamily="{StaticResource AppFontFamily}">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Button Grid.Row="0"
+                Content="← Назад к каталогу"
+                Style="{StaticResource SecondaryButtonStyle}"
+                HorizontalAlignment="Left"
+                Command="{Binding GoBackCommand}" />
+
+        <Border Grid.Row="1"
+                Width="440"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Center"
+                Background="{StaticResource MintSurfaceBrush}"
+                BorderBrush="{StaticResource BorderMintBrush}"
+                BorderThickness="1.5"
+                CornerRadius="10"
+                Padding="28">
+            <StackPanel>
+                <TextBlock Text="Авторизация в системе"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center" />
+
+                <TextBlock Text="Введите логин из справочника пользователей (пароль не требуется)."
+                           FontSize="14"
+                           Foreground="{StaticResource MutedTextBrush}"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           Margin="0,8,0,20" />
+
+                <TextBlock Text="Логин пользователя"
+                           FontWeight="Bold"
+                           Margin="0,0,0,6" />
+
+                <TextBox x:Name="LoginInputBox"
+                         Text="{Binding LoginText, UpdateSourceTrigger=PropertyChanged}"
+                         Height="38"
+                         Margin="0,0,0,18">
+                    <TextBox.InputBindings>
+                        <KeyBinding Key="Return" Command="{Binding SignInCommand}" />
+                    </TextBox.InputBindings>
+                </TextBox>
+
+                <Button Content="Войти"
+                        Command="{Binding SignInCommand}"
+                        Height="40"
+                        FontSize="15" />
+
+                <Button Content="Продолжить как гость"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Command="{Binding GoBackCommand}"
+                        Margin="0,10,0,0"
+                        Height="36" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
